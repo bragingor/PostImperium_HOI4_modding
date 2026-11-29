@@ -1,0 +1,1175 @@
+﻿### search_filters = {FOCUS_FILTER_POLITICAL}
+### search_filters = {FOCUS_FILTER_RESEARCH}
+### search_filters = {FOCUS_FILTER_INDUSTRY}
+### search_filters = {FOCUS_FILTER_STABILITY}
+### search_filters = {FOCUS_FILTER_WAR_SUPPORT}
+### search_filters = {FOCUS_FILTER_MANPOWER}
+### search_filters = {FOCUS_FILTER_ANNEXATION}
+### search_filters = {FOCUS_FILTER_SOV_POLITICAL_PARANOIA}
+### search_filters = {FOCUS_FILTER_PROPAGANDA}
+### search_filters = {FOCUS_FILTER_ARMY_XP}
+### search_filters = {FOCUS_FILTER_NAVY_XP}
+### search_filters = {FOCUS_FILTER_AIR_XP}
+# Reminder that focus filters prio has to be handled in the generic focus file :)
+
+focus_tree = {
+	id = soviet_focus
+
+	country = {
+		factor = 0
+		
+		modifier = {
+			add = 10
+			tag = SOV
+		}
+	}
+	
+	default = no
+
+	continuous_focus_position = { x = 55 y = 1600 }
+
+
+########   #######  ##       #### ######## ####  ######     ###    ##       
+##     ## ##     ## ##        ##     ##     ##  ##    ##   ## ##   ##       
+##     ## ##     ## ##        ##     ##     ##  ##        ##   ##  ##       
+########  ##     ## ##        ##     ##     ##  ##       ##     ## ##       
+##        ##     ## ##        ##     ##     ##  ##       ######### ##       
+##        ##     ## ##        ##     ##     ##  ##    ## ##     ## ##       
+##         #######  ######## ####    ##    ####  ######  ##     ## ######## 
+
+
+
+	focus = {
+		id = SOV_the_path_of_marxism_leninism
+		icon = GFX_focus_SOV_the_path_of_marxism_leninism
+		x = 8
+		y = 4
+
+		cost = 5
+
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = { has_completed_focus = SOV_the_hands_do }
+			}
+		}
+
+		available = {
+
+		}
+		
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA}
+
+		completion_reward = {
+			add_political_power = 25
+
+			SOV_paranoia_low_decrease_effect = yes	
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_the_centre
+		icon = GFX_focus_fra_loyalty_stalin
+		prerequisite = { focus = SOV_the_path_of_marxism_leninism }
+		x = 0
+		y = 1
+
+		relative_position_id = SOV_the_path_of_marxism_leninism
+		cost = 5
+
+		mutually_exclusive = { focus = SOV_the_right_opposition focus = SOV_the_left_opposition }
+
+		allow_branch = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				NOT = {
+					AND = {
+						has_completed_focus = SOV_the_left_opposition
+						has_completed_focus = SOV_left_opposition_coup
+					}
+					AND = {
+						has_completed_focus = SOV_the_right_opposition
+						has_completed_focus = SOV_coup_detat
+					}
+					AND = {
+						has_completed_focus = SOV_the_hands_do
+					}
+				}
+			}
+		}
+
+		available = {
+
+		}
+		
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA FOCUS_FILTER_STABILITY}
+
+		completion_reward = {
+			hidden_effect = {
+				add_dynamic_modifier = { modifier = SOV_the_politburo_good_dynamic_modifier }
+			}
+			custom_effect_tooltip = SOV_the_centre_ns_tt
+
+			add_political_power = 25
+			add_stability = 0.05
+			set_division_template_lock = {
+				division_template = "NKVD Pogranichnaya Diviziya"
+				is_locked = no
+			}
+
+			SOV_paranoia_low_decrease_effect = yes
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = obsolete_focus_branches_visibility
+						option = HIDE
+					}
+				}
+				mark_focus_tree_layout_dirty = yes
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_the_stalin_constitution
+		icon = GFX_SOV_the_stalin_constitutiony_ccp_2d_sov_compatibility
+		prerequisite = { focus = SOV_the_centre }
+		x = 0
+		y = 1
+		relative_position_id = SOV_the_centre
+		cost = 10
+
+		available = {
+
+		}
+		
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA FOCUS_FILTER_STABILITY}
+
+		completion_reward = {
+			add_to_variable = { SOV_the_politburo_political_power_factor = 0.05 }
+			add_to_variable = { SOV_the_politburo_drift_defence_factor = 0.05 } 
+			custom_effect_tooltip = SOV_the_stalin_constitution_ns_tt
+
+			add_political_power = 50
+			add_stability = 0.05
+
+			SOV_paranoia_low_decrease_effect = yes
+		}
+	}
+
+	focus = {
+		id = SOV_the_zinovyevite_terrorist_center
+		icon = GFX_focus_SOV_purge_zinovyevists
+		prerequisite = { focus = SOV_the_stalin_constitution }
+		x = 0
+		y = 1
+		relative_position_id = SOV_the_stalin_constitution
+		cost = 5
+
+		available = {
+
+		}
+		
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA}
+
+		select_effect = {
+			set_country_flag = SOV_paranoia_do_not_cancel_focus_flag #This focus cannot be canceled
+		}
+
+		completion_reward = {
+			clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
+			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 } #Used to prevent random purges from popping up while this is active
+			set_country_flag = SOV_first_moscow_trial_flag #Used to unlock the next purge focus
+
+			add_political_power = 25
+
+			SOV_paranoia_high_increase_effect = yes
+
+			#HISTORICAL
+			#Zinovyev
+			if = {
+				limit = {
+					has_character = SOV_grigory_zinovyev
+				}
+				SOV_grigory_zinovyev = {
+					set_character_flag = SOV_targeted_for_purge_flag
+				}
+			}
+			else = {
+				SOV_add_random_character_to_purge_targets_effect = yes
+			}
+			#Kamenev
+			if = {
+				limit = {
+					has_character = SOV_lev_kamenev
+				}
+				SOV_lev_kamenev = {
+					set_character_flag = SOV_targeted_for_purge_flag
+				}
+			}
+			else = {
+				SOV_add_random_character_to_purge_targets_effect = yes
+			}
+			#Smirnov
+			if = {
+				limit = {
+					has_character = SOV_ivan_smirnov
+				}
+				SOV_ivan_smirnov = {
+					set_character_flag = SOV_targeted_for_purge_flag
+				}
+			}
+			else = {
+				SOV_add_random_character_to_purge_targets_effect = yes
+			}
+
+			#NOT-SO-HISTORICAL
+			#Sokolnikov
+			if = {
+				limit = {
+					has_character = SOV_grigory_sokolnikov
+				}
+				SOV_grigory_sokolnikov = {
+					set_character_flag = SOV_targeted_for_purge_flag
+				}
+			}
+			else = {
+				SOV_add_random_character_to_purge_targets_effect = yes
+			}
+			#Shlyapnikov
+			if = {
+				limit = {
+					has_character = SOV_aleksandr_shlyapnikov
+				}
+				SOV_aleksandr_shlyapnikov = {
+					set_character_flag = SOV_targeted_for_purge_flag
+				}
+			}
+			else = {
+				SOV_add_random_character_to_purge_targets_effect = yes
+			}
+			
+			custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
+			hidden_effect = {
+				set_country_flag = SOV_purge_event_unavoidable_flag #No way to avoid this purge. This people are about to be purged and there's nothing you can do for them.
+				SOV_trigger_great_purge_moscow_trial_effect = yes #FIRST MOSCOW TRIAL -> Zinovyev & friends
+			}
+			custom_effect_tooltip = SOV_trigger_first_moscow_trial_tt
+
+			custom_effect_tooltip = newline_tt
+			if = {
+				limit = { NOT = { has_completed_focus = SOV_lessons_of_war } }
+				
+				custom_effect_tooltip = modify_the_red_army_tt
+				add_to_variable = { SOV_the_red_army_mastery_loss_factor  = -0.05 tooltip = land_mastery_gain_factor_tt }
+
+				#Need for tooltip
+				set_variable = { SOV_the_red_army_mastery_loss_factor_inverted = SOV_the_red_army_mastery_loss_factor }
+				multiply_variable = { SOV_the_red_army_mastery_loss_factor_inverted = -1 }
+			}
+		}
+	}
+
+	focus = {
+		id = SOV_the_anti_soviet_trotskyist_center
+		icon = GFX_focus_SOV_purge_trotskyists
+		prerequisite = { focus = SOV_the_zinovyevite_terrorist_center }
+		x = 0
+		y = 1
+		relative_position_id = SOV_the_zinovyevite_terrorist_center
+		cost = 5
+
+		available = {
+			has_country_flag = {
+				flag = SOV_first_moscow_trial_flag
+				days > 175
+			}
+			custom_trigger_tooltip = {
+				tooltip = SOV_last_purge_focus_days_tt
+				has_country_flag = {
+					flag = SOV_first_moscow_trial_flag
+					days > 175
+				}
+			}
+		}
+		
+		search_filters = {FOCUS_FILTER_POLITICAL FOCUS_FILTER_SOV_POLITICAL_PARANOIA}
+
+		select_effect = {
+			set_country_flag = SOV_paranoia_do_not_cancel_focus_flag #This focus cannot be canceled
+		}
+
+		completion_reward = {
+			clr_country_flag = SOV_paranoia_do_not_cancel_focus_flag
+			set_country_flag = { flag = SOV_paranoia_random_purge_cooldown_from_focus_flag days = 15 } #Used to prevent random purges from popping up while this is active
+			set_country_flag = SOV_second_moscow_trial_flag #Used to unlock the next purge focus
+
+			add_political_power = 25
+
+			SOV_paranoia_high_increase_effect = yes
+
+			#HISTORICAL
+			#Radek
+			if = {
+				limit = {
+					has_character = SOV_karl_radek
+				}
+				SOV_karl_radek = {
+					set_character_flag = SOV_targeted_for_purge_flag
+				}
+			}
+			else = {
+				SOV_add_random_character_to_purge_targets_effect = yes
+			}
+			#NOT-SO-HISTORICAL
+			#Smilga
+			if = {
+				limit = {
+					has_character = SOV_ivar_smilga
+				}
+				SOV_ivar_smilga = {
+					set_character_flag = SOV_targeted_for_purge_flag
+				}
+			}
+			else = {
+				SOV_add_random_character_to_purge_targets_effect = yes
+			}
+			#Preobrazhensky
+			if = {
+				limit = {
+					has_character = SOV_yevgeny_preobrazhensky
+				}
+				SOV_yevgeny_preobrazhensky = {
+					set_character_flag = SOV_targeted_for_purge_flag
+				}
+			}
+			else = {
+				SOV_add_random_character_to_purge_targets_effect = yes
+			}
+			#Ryutin
+			if = {
+				limit = {
+					has_character = SOV_martemyan_ryutin
+				}
+				SOV_martemyan_ryutin = {
+					set_character_flag = SOV_targeted_for_purge_flag
+				}
+			}
+			else = {
+				SOV_add_random_character_to_purge_targets_effect = yes
+			}
+			#Ustryalov
+			if = {
+				limit = {
+					has_dlc = "No Step Back"
+				}
+				if = {
+					limit = {
+						has_character = SOV_nikolay_ustryalov
+					}
+					SOV_nikolay_ustryalov = {
+						set_character_flag = SOV_targeted_for_purge_flag
+					}
+				}
+				else = {
+					SOV_add_random_character_to_purge_targets_effect = yes
+				}
+			}
+
+			custom_effect_tooltip = SOV_will_trigger_a_great_purge_tt
+			hidden_effect = {
+				set_country_flag = SOV_purge_event_unavoidable_flag #No way to avoid this purge. This people are about to be purged and there's nothing you can do for them.
+				SOV_trigger_great_purge_moscow_trial_effect = yes #SECOND MOSCOW TRIAL -> Left Opposition
+			}
+			custom_effect_tooltip = SOV_trigger_second_moscow_trial_tt
+
+			hidden_effect = {
+				swap_ruler_traits = {
+					remove = stalin_political_paranoia
+					add = stalin_political_paranoia_advanced
+				}
+				add_to_variable = { SOV_paranoia_weekly_modifiers_amount = 1 }
+				SOV_paranoia_modifier_update_gui_tooltip = yes
+			}		
+			custom_effect_tooltip = SOV_increase_weekly_paranoia_in_trait_tt
+
+			custom_effect_tooltip = newline_tt
+
+			if = {
+				limit = { NOT = { has_completed_focus = SOV_lessons_of_war } }
+				
+				custom_effect_tooltip = modify_the_red_army_tt
+				add_to_variable = { SOV_the_red_army_mastery_loss_factor = -0.05 tooltip = land_mastery_gain_factor_tt }
+
+				#Need for tooltip
+				set_variable = { SOV_the_red_army_mastery_loss_factor_inverted = SOV_the_red_army_mastery_loss_factor }
+				multiply_variable = { SOV_the_red_army_mastery_loss_factor_inverted = -1 }
+			}
+		}
+	}
+}
+###  ###  ##  ###  ##  #  #  ##  #    	   ## ### #  # ### ###         
+#  # #   #     #  #  # ## # #  # #    	  #    #  #  # #   #   {~._.~} 
+###  ##  # ##  #  #  # # ## #### #    	   #   #  #  # ##  ##   ( Y )  
+#  # #   #  #  #  #  # #  # #  # #    	    #  #  #  # #   #   ()~*~() 
+#  # ###  ##  ###  ##  #  # #  # ###  	  ##   #   ##  #   #   (_)-(_) 
+#	focus = {
+#		id = SOV_consolidate_power
+#		icon = GFX_goal_generic_dangerous_deal
+#		x = 15
+#		y = 0
+#		relative_position_id = SOV_article_124
+#		cost = 10
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available_if_capitulated = yes
+#		
+#		completion_reward = {
+#			add_political_power = 90
+#		}
+#	}
+#
+#	focus = {
+#		id = SOV_consolidate_the_caucasus
+#		icon = GFX_goal_generic_dangerous_deal
+#		prerequisite = { focus = SOV_consolidate_power }
+#		x = -5
+#		y = 1
+#		relative_position_id = SOV_consolidate_power
+#		cost = 10
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available_if_capitulated = yes
+#		
+#
+#		completion_reward = {
+#			
+#			random_owned_controlled_state = {
+#				limit = {
+#					OR = {
+#						state = 229
+#						state = 230
+#						state = 231
+#						state = 232
+#						state = 233
+#					}
+#					#229 230 231 232 233
+#					free_building_slots = {
+#						building = infrastructure
+#						size > 0
+#					}
+#				}
+#				add_building_construction = {
+#					type = infrastructure
+#					level = 1
+#					instant_build = yes
+#				}
+#			}
+#		
+#			random_owned_controlled_state = {
+#				limit = {
+#					OR = {
+#						state = 229
+#						state = 230
+#						state = 231
+#						state = 232
+#						state = 233
+#					}
+#
+#					free_building_slots = {
+#						building = infrastructure
+#						size > 1
+#					}
+#				}
+#				add_building_construction = {
+#					type = infrastructure
+#					level = 2
+#					instant_build = yes
+#				}
+#			}
+#				
+#			random_owned_controlled_state = {
+#				limit = {
+#					OR = {
+#						state = 229
+#						state = 230
+#						state = 231
+#						state = 232
+#						state = 233
+#					}
+#
+#				}
+#				add_extra_state_shared_building_slots = 1
+#				add_building_construction = {
+#					type = industrial_complex
+#					level = 1
+#					instant_build = yes
+#				}
+#			}
+#		}
+#	}
+#
+#	focus = {
+#		id = SOV_consolidate_the_west
+#		icon = GFX_goal_generic_dangerous_deal
+#		prerequisite = { focus = SOV_consolidate_power }
+#		x = 0
+#		y = 1
+#		relative_position_id = SOV_consolidate_power
+#		cost = 10
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available_if_capitulated = yes
+#		
+#		completion_reward = {
+#			
+#			random_owned_controlled_state = {
+#				limit = {
+#					OR = {
+#						state = 192
+#						state = 193
+#						state = 194
+#						state = 195
+#						state = 196
+#						state = 197
+#						state = 198
+#						state = 199
+#						state = 200
+#						state = 201
+#						state = 202
+#						state = 203
+#						state = 204
+#						state = 206
+#						state = 207
+#						state = 221
+#						state = 225						
+#						state = 226						
+#						state = 227
+#						state = 241
+#						state = 137
+#					}
+#
+#					free_building_slots = {
+#						building = infrastructure
+#						size > 0
+#					}
+#				}
+#				add_building_construction = {
+#					type = infrastructure
+#					level = 1
+#					instant_build = yes
+#				}
+#			}
+#		
+#			random_owned_controlled_state = {
+#				limit = {
+#					OR = {
+#						state = 192
+#						state = 193
+#						state = 194
+#						state = 195
+#						state = 196
+#						state = 197
+#						state = 198
+#						state = 199
+#						state = 200
+#						state = 201
+#						state = 202
+#						state = 203
+#						state = 204
+#						state = 206
+#						state = 207
+#						state = 221
+#						state = 225						
+#						state = 226						
+#						state = 227
+#						state = 241
+#						state = 137
+#					}
+#					free_building_slots = {
+#						building = infrastructure
+#						size > 1
+#					}
+#				}
+#				add_building_construction = {
+#					type = infrastructure
+#					level = 2
+#					instant_build = yes
+#				}
+#			}
+#				
+#			random_owned_controlled_state = {
+#				limit = { 
+#					OR = {
+#						state = 192
+#						state = 193
+#						state = 194
+#						state = 195
+#						state = 196
+#						state = 197
+#						state = 198
+#						state = 199
+#						state = 200
+#						state = 201
+#						state = 202
+#						state = 203
+#						state = 204
+#						state = 206
+#						state = 207
+#						state = 221
+#						state = 225						
+#						state = 226						
+#						state = 227
+#						state = 241
+#						state = 137
+#					}
+#				}
+#				add_extra_state_shared_building_slots = 1
+#				add_building_construction = {
+#					type = industrial_complex
+#					level = 1
+#					instant_build = yes
+#				}
+#			}
+#		}
+#			
+#	}
+#
+#	focus = {
+#		id = SOV_consolidate_the_east
+#		icon = GFX_goal_generic_dangerous_deal
+#		prerequisite = { focus = SOV_consolidate_power }
+#		x = 4
+#		y = 1
+#		relative_position_id = SOV_consolidate_power
+#		cost = 10
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available_if_capitulated = yes
+#		
+#		completion_reward = {
+#			
+#			random_owned_controlled_state = {
+#				limit = {
+#					OR = {
+#						state = 402
+#						state = 404
+#						state = 405
+#						state = 584
+#						state = 585
+#						state = 586
+#						state = 587
+#						state = 588
+#						state = 589
+#						state = 590						
+#						state = 732
+#						state = 742
+#						state = 40
+#					}
+#					free_building_slots = {
+#						building = infrastructure
+#						size > 0
+#					}
+#				}
+#				add_building_construction = {
+#					type = infrastructure
+#					level = 1
+#					instant_build = yes
+#				}
+#			}
+#		
+#			random_owned_controlled_state = {
+#				limit = {
+#					OR = {
+#						state = 402
+#						state = 404
+#						state = 405
+#						state = 584
+#						state = 585
+#						state = 586
+#						state = 587
+#						state = 588
+#						state = 589
+#						state = 590						
+#						state = 732
+#						state = 742
+#						state = 40
+#					}
+#					free_building_slots = {
+#						building = infrastructure
+#						size > 1
+#					}
+#
+#				}
+#				add_building_construction = {
+#					type = infrastructure
+#					level = 2
+#					instant_build = yes
+#				}
+#			}
+#				
+#			random_owned_controlled_state = {
+#				limit = { 
+#					OR = {
+#						state = 402
+#						state = 404
+#						state = 405
+#						state = 584
+#						state = 585
+#						state = 586
+#						state = 587
+#						state = 588
+#						state = 589
+#						state = 590						
+#						state = 732
+#						state = 742
+#						state = 40
+#					}
+#				}
+#				add_extra_state_shared_building_slots = 1
+#				add_building_construction = {
+#					type = industrial_complex
+#					level = 1
+#					instant_build = yes
+#				}
+#			}
+#		}
+#	}
+#
+#	focus = {
+#		id = SOV_sufi_stronghold
+#		icon = GFX_goal_generic_dangerous_deal
+#		prerequisite = { focus = SOV_consolidate_the_caucasus }
+#		x = -2
+#		y = 1
+#		relative_position_id = SOV_consolidate_the_caucasus
+#		cost = 10
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available_if_capitulated = yes
+#		
+#		completion_reward = {
+#			SOV_decrease_church_power = yes
+#			add_ideas = SOV_multi_religious_empire
+#		}
+#	}
+#
+#	focus = {
+#		id = SOV_independent_synod
+#		icon = GFX_goal_generic_dangerous_deal
+#		prerequisite = { focus = SOV_consolidate_the_caucasus }
+#		x = 0
+#		y = 1
+#		relative_position_id = SOV_consolidate_the_caucasus
+#		cost = 10
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available_if_capitulated = yes
+#		
+#		completion_reward = {
+#			SOV_decrease_church_power = yes
+#			add_political_power = 50
+#		}
+#	}
+#
+#	focus = {
+#		id = SOV_educate_the_masses_caucasus
+#		icon = GFX_goal_generic_dangerous_deal
+#		prerequisite = { focus = SOV_consolidate_the_caucasus }
+#		x = 2
+#		y = 3
+#		relative_position_id = SOV_consolidate_the_caucasus
+#		cost = 10
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available_if_capitulated = yes
+#		
+#				completion_reward = {
+#			
+#			random_owned_controlled_state = {
+#				limit = {
+#					OR = {
+#						state = 229
+#						state = 230
+#						state = 231
+#						state = 232
+#						state = 233
+#					}
+#					#229 230 231 232 233
+#					free_building_slots = {
+#						building = infrastructure
+#						size > 0
+#					}
+#				}
+#				add_building_construction = {
+#					type = infrastructure
+#					level = 1
+#					instant_build = yes
+#				}
+#			}
+#		
+#			random_owned_controlled_state = {
+#				limit = {
+#					OR = {
+#						state = 229
+#						state = 230
+#						state = 231
+#						state = 232
+#						state = 233
+#					}
+#
+#					free_building_slots = {
+#						building = infrastructure
+#						size > 1
+#					}
+#				}
+#				add_building_construction = {
+#					type = infrastructure
+#					level = 2
+#					instant_build = yes
+#				}
+#			}
+#		}
+#	}
+#
+#	focus = {
+#		id = SOV_transcaucasian_republic
+#		icon = GFX_goal_generic_dangerous_deal
+#		prerequisite = { focus = SOV_sufi_stronghold }
+#		prerequisite = { focus = SOV_independent_synod }
+#		prerequisite = { focus = SOV_educate_the_masses_caucasus }
+#		x = 0
+#		y = 1
+#		relative_position_id = SOV_independent_synod
+#		cost = 10
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available_if_capitulated = yes
+#		
+#		completion_reward = {
+#			country_event = { 
+#				id = NSB_Soviet_puppeting.1 hours = 2 random_hours = 1 
+#			}
+#		}
+#	}
+#
+#	focus = {
+#		id = SOV_independent_synod_west
+#		icon = GFX_goal_generic_dangerous_deal
+#		prerequisite = { focus = SOV_consolidate_the_west }
+#		x = -1
+#		y = 1
+#		relative_position_id = SOV_consolidate_the_west
+#		cost = 10
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available_if_capitulated = yes
+#		
+#		completion_reward = {
+#			SOV_decrease_church_power = yes
+#			add_political_power = 50
+#		}
+#	}
+#
+#	focus = {
+#		id = SOV_educate_the_masses_west
+#		icon = GFX_goal_generic_dangerous_deal
+#		prerequisite = { focus = SOV_consolidate_the_west }
+#		x = 1
+#		y = 3
+#		relative_position_id = SOV_consolidate_the_west
+#		cost = 10
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available_if_capitulated = yes
+#		
+#		completion_reward = {
+#			
+#			random_owned_controlled_state = {
+#				limit = {
+#					OR = {
+#						state = 259
+#						state = 192
+#						state = 193
+#						state = 194
+#						state = 195
+#						state = 196
+#						state = 197
+#						state = 198
+#						state = 199
+#						state = 200
+#						state = 201
+#						state = 202
+#						state = 203
+#						state = 204
+#						state = 206
+#						state = 207
+#						state = 221
+#						state = 225						
+#						state = 226						
+#						state = 227
+#						state = 241
+#						state = 137
+#					}
+#
+#					free_building_slots = {
+#						building = infrastructure
+#						size > 0
+#					}
+#
+#				}
+#				add_building_construction = {
+#					type = infrastructure
+#					level = 1
+#					instant_build = yes
+#				}
+#			}
+#		
+#			random_owned_controlled_state = {
+#				limit = {
+#					OR = {
+#						state = 259
+#						state = 192
+#						state = 193
+#						state = 194
+#						state = 195
+#						state = 196
+#						state = 197
+#						state = 198
+#						state = 199
+#						state = 200
+#						state = 201
+#						state = 202
+#						state = 203
+#						state = 204
+#						state = 206
+#						state = 207
+#						state = 221
+#						state = 225						
+#						state = 226						
+#						state = 227
+#						state = 241
+#						state = 137
+#					}
+#					free_building_slots = {
+#						building = infrastructure
+#						size > 1
+#					}
+#
+#				}
+#				add_building_construction = {
+#					type = infrastructure
+#					level = 2
+#					instant_build = yes
+#				}
+#			}
+#		}
+#	}
+#
+#	focus = {
+#		id = SOV_free_rutenia
+#		icon = GFX_goal_generic_dangerous_deal
+#		prerequisite = { focus = SOV_independent_synod_west }
+#		prerequisite = { focus = SOV_educate_the_masses_west}
+#		x = 0
+#		y = 1
+#		relative_position_id = SOV_independent_synod_west
+#		cost = 10
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available_if_capitulated = yes
+#		
+#		completion_reward = {
+#			country_event = { 
+#				id = NSB_Soviet_puppeting.2 hours = 2 random_hours = 1 
+#			}
+#		}
+#	}
+#
+#	focus = {
+#		id = SOV_friendship_of_nations_university
+#		icon = GFX_goal_generic_dangerous_deal
+#		prerequisite = { focus = SOV_educate_the_masses_west }
+#		prerequisite = { focus = SOV_educate_the_masses_caucasus }
+#		prerequisite = { focus = SOV_educate_the_masses_east }
+#		x = 0
+#		y = 4
+#		relative_position_id = SOV_educate_the_masses_west
+#		cost = 10
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available_if_capitulated = yes
+#		
+#		completion_reward = {
+#			add_research_slot = 1 #this might be too much
+#			add_to_variable = { SOV_defense_industry_research_speed_factor = 0.05 }
+#		}
+#	}
+#
+#
+#
+#focus = {
+#		id = SOV_independent_koranic_school
+#		icon = GFX_goal_generic_dangerous_deal
+#		prerequisite = { focus = SOV_consolidate_the_east }
+#		x = -1
+#		y = 1
+#		relative_position_id = SOV_consolidate_the_east
+#		cost = 10
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available_if_capitulated = yes
+#		
+#		completion_reward = {
+#			SOV_decrease_church_power = yes
+#			add_ideas = SOV_multi_religious_empire
+#			add_political_power = 50
+#		}
+#	}
+#
+#	focus = {
+#		id = SOV_educate_the_masses_east
+#		icon = GFX_goal_generic_dangerous_deal
+#		prerequisite = { focus = SOV_consolidate_the_east }
+#		x = 1
+#		y = 3
+#		relative_position_id = SOV_consolidate_the_east
+#		cost = 10
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available_if_capitulated = yes
+#		
+#		completion_reward = {
+#			
+#			random_owned_controlled_state = {
+#				limit = {
+#					OR = {
+#						state = 402
+#						state = 404
+#						state = 405
+#						state = 584
+#						state = 585
+#						state = 586
+#						state = 587
+#						state = 588
+#						state = 589
+#						state = 590						
+#						state = 732
+#						state = 742
+#						state = 40
+#					}
+#					free_building_slots = {
+#						building = infrastructure
+#						size > 0
+#					}
+#			
+#				}
+#				add_building_construction = {
+#					type = infrastructure
+#					level = 1
+#					instant_build = yes
+#				}
+#			}
+#		
+#			random_owned_controlled_state = {
+#				limit = {
+#					OR = {
+#						state = 402
+#						state = 404
+#						state = 405
+#						state = 584
+#						state = 585
+#						state = 586
+#						state = 587
+#						state = 588
+#						state = 589
+#						state = 590						
+#						state = 732
+#						state = 742
+#						state = 40
+#					}
+#					free_building_slots = {
+#						building = infrastructure
+#						size > 1
+#					}
+#
+#				}
+#				add_building_construction = {
+#					type = infrastructure
+#					level = 2
+#					instant_build = yes
+#				}
+#			}
+#		}
+#	}
+#
+#	focus = {
+#		id = SOV_free_bukharan_republic
+#		icon = GFX_goal_generic_dangerous_deal
+#		prerequisite = { focus = SOV_independent_koranic_school }
+#		prerequisite = { focus = SOV_educate_the_masses_east}
+#		x = 0
+#		y = 1
+#		relative_position_id = SOV_independent_koranic_school
+#		cost = 10
+#		ai_will_do = {
+#			factor = 1
+#		}
+#
+#		available_if_capitulated = yes
+#		
+#		completion_reward = {
+#			country_event = { 
+#				id = NSB_Soviet_puppeting.3 hours = 2 random_hours = 1 	
+#			}
+#		}
+#	}
+#}
